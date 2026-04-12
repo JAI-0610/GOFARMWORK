@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GO FARM WORK</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700;800&family=Space+Grotesk:wght@500;700&family=Fraunces:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <section id="auth-screen" class="auth-screen">
+      <div class="auth-hero">
+        <div class="hero-top">
+          <div class="brand-lockup">
+            <span class="brand-mark">GF</span>
+            <div>
+              <p class="eyebrow">Farm Jobs Marketplace</p>
+              <h1>GO FARM WORK</h1>
+            </div>
+          </div>
+          <div class="hero-trust">
+            <span>Secure payouts</span>
+            <span>Verified hiring</span>
+          </div>
+        </div>
+
+        <div class="hero-copy">
+          <p class="hero-tag">Hire locally. Work confidently. Move farm payments through one trusted platform.</p>
+          <p class="hero-subcopy">A marketplace for landlords and workers to manage daily farm jobs, transparent platform fees, and payment-backed job posting.</p>
+        </div>
+
+        <div class="hero-panel">
+          <div class="hero-badges">
+            <span>Nearby work</span>
+            <span>Daily wages</span>
+            <span>Seasonal hiring</span>
+          </div>
+          <div class="hero-metrics">
+            <article>
+              <strong>730</strong>
+              <span>Worker sees net pay</span>
+            </article>
+            <article>
+              <strong>20</strong>
+              <span>Platform fee on Rs 750</span>
+            </article>
+            <article>
+              <strong>1</strong>
+              <span>Simple funding flow</span>
+            </article>
+          </div>
+        </div>
+      </div>
+
+      <div class="auth-card">
+        <div class="panel-heading">
+          <p class="eyebrow">Access</p>
+          <h2>Login or create your account</h2>
+        </div>
+        <div class="auth-tabs">
+          <button class="tab is-active" data-tab="login" type="button">Signup / Login</button>
+          <button class="tab" data-tab="register" type="button">Create Account</button>
+        </div>
+
+        <form id="login-form" class="form-panel">
+          <div class="role-pills">
+            <button class="role-pill is-active" data-role="work" type="button">Worker</button>
+            <button class="role-pill" data-role="hire" type="button">Landlord</button>
+          </div>
+          <input id="login-role" name="role" type="hidden" value="work">
+          <label>
+            <span>User name or email</span>
+            <input name="identifier" placeholder="Enter username or email" required>
+          </label>
+          <label>
+            <span>Password</span>
+            <input name="password" type="password" placeholder="Enter password" required>
+          </label>
+          <section id="login-face-section" class="camera-card">
+            <div class="camera-head">
+              <div>
+                <span>Live face photo</span>
+                <p>Workers must capture a live face photo before login.</p>
+              </div>
+              <button id="login-start-camera" class="secondary-link mini-action" type="button">Start Camera</button>
+            </div>
+            <div class="camera-stage">
+              <video id="login-camera-video" autoplay playsinline muted></video>
+              <img id="login-camera-preview" alt="Worker face preview" class="hidden">
+            </div>
+            <canvas id="login-camera-canvas" class="hidden"></canvas>
+            <div class="camera-actions">
+              <button id="login-capture-photo" class="primary-btn" type="button">Capture Photo</button>
+              <button id="login-retake-photo" class="secondary-link hidden" type="button">Retake</button>
+            </div>
+          </section>
+          <button class="primary-btn block" type="submit">Login</button>
+        </form>
+
+        <form id="register-form" class="form-panel hidden">
+          <label>
+            <span>Create account as</span>
+            <select name="userType" required>
+              <option value="work">Worker</option>
+              <option value="hire">Landlord</option>
+            </select>
+          </label>
+          <label>
+            <span>Name</span>
+            <input name="name" placeholder="Full name" required>
+          </label>
+          <label>
+            <span>Email</span>
+            <input name="email" type="email" placeholder="name@example.com" required>
+          </label>
+          <label>
+            <span>Phone number</span>
+            <input name="phone" placeholder="9876543210" required>
+          </label>
+          <label>
+            <span>User name</span>
+            <input name="username" placeholder="Create a username" required>
+          </label>
+          <label>
+            <span>Password</span>
+            <input name="password" type="password" placeholder="Minimum 6 characters" required>
+          </label>
+          <label>
+            <span>Confirm password</span>
+            <input name="confirmPassword" type="password" placeholder="Re-enter password" required>
+          </label>
+          <section id="register-face-section" class="camera-card hidden">
+            <div class="camera-head">
+              <div>
+                <span>Worker face photo</span>
+                <p>Capture a live face photo to create a worker account.</p>
+              </div>
+              <button id="register-start-camera" class="secondary-link mini-action" type="button">Start Camera</button>
+            </div>
+            <div class="camera-stage">
+              <video id="register-camera-video" autoplay playsinline muted></video>
+              <img id="register-camera-preview" alt="Worker registration face preview" class="hidden">
+            </div>
+            <canvas id="register-camera-canvas" class="hidden"></canvas>
+            <div class="camera-actions">
+              <button id="register-capture-photo" class="primary-btn" type="button">Capture Photo</button>
+              <button id="register-retake-photo" class="secondary-link hidden" type="button">Retake</button>
+            </div>
+          </section>
+          <button class="primary-btn block" type="submit">Create Account</button>
+        </form>
+
+        <div class="status-card">
+          <p class="eyebrow">System</p>
+          <div class="status-row">
+            <span>API</span>
+            <strong id="api-status">Checking...</strong>
+          </div>
+          <div class="status-row">
+            <span>Database</span>
+            <strong id="db-status">Checking...</strong>
+          </div>
+          <pre id="response-box">Ready.</pre>
+        </div>
+      </div>
+    </section>
+
+    <section id="splash-screen" class="splash-screen hidden">
+      <div class="splash-card">
+        <span class="brand-mark large">GF</span>
+        <h2>GO FARM WORK</h2>
+        <div class="marquee single-line">
+          <div class="marquee-track" id="splash-quotes"></div>
+        </div>
+      </div>
+    </section>
+
+    <main id="dashboard-screen" class="dashboard-screen hidden">
+      <header class="dashboard-header">
+        <div class="brand-lockup">
+          <span class="brand-mark">GF</span>
+          <div>
+            <p class="eyebrow">Agriculture Hiring</p>
+            <h3 id="dashboard-title">Worker Page</h3>
+          </div>
+        </div>
+
+        <label class="search-shell">
+          <input id="search-input" type="search" placeholder="Search crops, work types, wages, or nearby jobs">
+        </label>
+
+        <nav class="top-nav">
+          <a href="/about.html">About</a>
+          <a href="/services.html">Services</a>
+          <a id="directory-link" href="/workers.html">Landlords</a>
+          <a href="mailto:support@gofarmwork.local">Contact</a>
+          <details class="account-menu">
+            <summary>Account</summary>
+            <div class="account-dropdown">
+              <button id="profile-btn" type="button">Profile</button>
+              <button id="settings-btn" type="button">Setting</button>
+              <button id="logout-btn" type="button">Signout</button>
+            </div>
+          </details>
+        </nav>
+      </header>
+
+      <section class="marquee quotes-bar">
+        <div class="marquee-track" id="dashboard-quotes"></div>
+      </section>
+
+      <section class="intro-panel">
+        <div class="intro-copy">
+          <p class="eyebrow">Welcome</p>
+          <h2 id="welcome-heading">Landlords available with jobs</h2>
+          <p id="welcome-copy">Search farm categories, view nearby jobs, and connect faster with trusted opportunities.</p>
+        </div>
+        <div class="profile-badge">
+          <span id="account-badge">Worker</span>
+          <strong id="account-name">Guest</strong>
+          <small id="token-state">Not logged in</small>
+        </div>
+      </section>
+
+      <section class="stats-strip">
+        <article class="stat-tile">
+          <span>Visible jobs</span>
+          <strong id="stat-job-count">0</strong>
+          <small>funded listings</small>
+        </article>
+        <article class="stat-tile">
+          <span id="stat-amount-label">Worker pay view</span>
+          <strong id="stat-worker-view">Rs 0</strong>
+          <small id="stat-amount-copy">net daily wage</small>
+        </article>
+      </section>
+
+      <section class="category-strip" id="service-categories">
+        <article class="category-card"><span class="category-icon">F</span><h4>Flowers</h4><button type="button" data-category="Flowers">Explore</button></article>
+        <article class="category-card"><span class="category-icon">Fr</span><h4>Fruits</h4><button type="button" data-category="Fruits">Explore</button></article>
+        <article class="category-card"><span class="category-icon">C</span><h4>Cotton's</h4><button type="button" data-category="Cotton's">Explore</button></article>
+        <article class="category-card"><span class="category-icon">V</span><h4>Veggies'</h4><button type="button" data-category="Veggies'">Explore</button></article>
+        <article class="category-card"><span class="category-icon">Co</span><h4>Coconut</h4><button type="button" data-category="Coconut">Explore</button></article>
+        <article class="category-card"><span class="category-icon">B</span><h4>Bettle Net</h4><button type="button" data-category="Bettle Net">Explore</button></article>
+        <article class="category-card"><span class="category-icon">Cf</span><h4>Coffee</h4><button type="button" data-category="Coffee">Explore</button></article>
+        <article class="category-card"><span class="category-icon">T</span><h4>Tea</h4><button type="button" data-category="Tea">Explore</button></article>
+        <article class="category-card"><span class="category-icon">R</span><h4>Rubber</h4><button type="button" data-category="Rubber">Explore</button></article>
+        <article class="category-card"><span class="category-icon">M</span><h4>Machinary works</h4><button type="button" data-category="Machinary works">Explore</button></article>
+        <article class="category-card"><span class="category-icon">L</span><h4>Live stocks</h4><button type="button" data-category="Live stocks">Explore</button></article>
+      </section>
+
+      <section class="dashboard-grid">
+        <section id="jobs-panel" class="card jobs-panel">
+          <div class="section-head">
+            <div>
+              <p class="eyebrow">Nearby Jobs</p>
+              <h3 id="jobs-panel-title">Landlords available with jobs</h3>
+              <p id="jobs-panel-copy" class="section-copy">Workers can explore available jobs, and landlords can review the work they have already posted.</p>
+            </div>
+          </div>
+          <div id="jobs-list" class="jobs-list"></div>
+        </section>
+
+        <section id="landlord-panel" class="card landlord-panel hidden">
+          <div class="section-head">
+            <div>
+              <p class="eyebrow">Add Work</p>
+              <h3>Post work with wages</h3>
+            </div>
+          </div>
+
+          <form id="job-form" class="job-grid">
+            <label>
+              <span>Work title</span>
+              <input name="title" placeholder="Coconut harvesting helper" required>
+            </label>
+            <label>
+              <span>Category</span>
+              <input name="category" placeholder="Coconut" required>
+            </label>
+            <label class="wide">
+              <span>Description</span>
+              <textarea name="description" rows="4" placeholder="Mention work details, time, tools, and expected skills." required></textarea>
+            </label>
+            <label>
+              <span>Location</span>
+              <input name="location" placeholder="Near your village / town" required>
+            </label>
+            <label>
+              <span>Landlord payment per day</span>
+              <input name="landlordAmount" type="number" min="1" step="1" placeholder="750" required>
+            </label>
+            <label>
+              <span>Total workers needed</span>
+              <input name="totalWorkersNeeded" type="number" min="1" step="1" placeholder="6" required>
+            </label>
+            <label>
+              <span>Male workers needed</span>
+              <input name="maleWorkersNeeded" type="number" min="0" step="1" placeholder="3" required>
+            </label>
+            <label>
+              <span>Female workers needed</span>
+              <input name="femaleWorkersNeeded" type="number" min="0" step="1" placeholder="3" required>
+            </label>
+            <label>
+              <span>Work type</span>
+              <select name="jobType" required>
+                <option value="">Select work type</option>
+                <option value="Daily">Daily</option>
+                <option value="Contract">Contract</option>
+                <option value="Seasonal">Seasonal</option>
+                <option value="Part time">Part time</option>
+                <option value="Temporary">Temporary</option>
+              </select>
+            </label>
+            <label>
+              <span>Experience</span>
+              <select name="experience" required>
+                <option value="">Select experience</option>
+                <option value="Fresher">Fresher</option>
+                <option value="Beginner">Beginner</option>
+                <option value="Skilled">Skilled</option>
+                <option value="Experienced">Experienced</option>
+                <option value="Expert">Expert</option>
+              </select>
+            </label>
+            <div class="wide">
+              <p>Workers will see their daily amount clearly before applying for the job.</p>
+            </div>
+            <button class="primary-btn block wide" type="submit">Create Job And Pay</button>
+          </form>
+        </section>
+
+        <section class="card info-panel">
+          <div class="section-head">
+            <div>
+              <p class="eyebrow">Platform</p>
+              <h3>About GO FARM WORK</h3>
+            </div>
+          </div>
+          <p>GO FARM WORK connects local landlords and workers for agriculture, machinery, plantation, and livestock work through a clean and trusted hiring platform.</p>
+          <div class="feature-summary">
+            <article>
+              <span>Trusted hiring</span>
+              <p>Verified job posting with clear wage visibility for workers and landlords.</p>
+            </article>
+            <article>
+              <span>Transparent payments</span>
+              <p>Landlords fund listings and workers see their daily pay in a clear and simple format.</p>
+            </article>
+          </div>
+          <div class="mini-grid">
+            <div>
+              <span>Profile</span>
+              <strong id="profile-data">-</strong>
+            </div>
+            <div>
+              <span>Contact</span>
+              <strong id="contact">support@gofarmwork.local</strong>
+            </div>
+            <div>
+              <span>Services</span>
+              <strong>Hiring, search, posting, nearby work</strong>
+            </div>
+            <div>
+              <span>Status</span>
+              <strong id="session-message">Active session</strong>
+            </div>
+          </div>
+          <div class="info-actions">
+            <a class="secondary-link" href="/about.html">Read full About page</a>
+            <a class="secondary-link" href="/services.html">View all Services</a>
+          </div>
+        </section>
+      </section>
+
+      <div id="modal-backdrop" class="modal-backdrop hidden">
+        <section id="profile-modal" class="modal-card hidden" aria-hidden="true">
+          <div class="modal-head">
+            <div>
+              <p class="eyebrow">Profile</p>
+              <h3>Your account details</h3>
+            </div>
+            <button class="modal-close" type="button" data-close-modal="profile-modal">Close</button>
+          </div>
+          <div class="profile-modal-grid">
+            <div class="profile-photo-shell">
+              <img id="profile-avatar" alt="Profile avatar" class="profile-avatar hidden">
+              <div id="profile-avatar-fallback" class="profile-avatar-fallback">GF</div>
+            </div>
+            <div class="mini-grid">
+              <div><span>Name</span><strong id="profile-modal-name">-</strong></div>
+              <div><span>Username</span><strong id="profile-modal-username">-</strong></div>
+              <div><span>Email</span><strong id="profile-modal-email">-</strong></div>
+              <div><span>Phone</span><strong id="profile-modal-phone">-</strong></div>
+              <div><span>Role</span><strong id="profile-modal-role">-</strong></div>
+              <div><span>Status</span><strong id="profile-modal-status">-</strong></div>
+            </div>
+          </div>
+        </section>
+
+        <section id="settings-modal" class="modal-card hidden" aria-hidden="true">
+          <div class="modal-head">
+            <div>
+              <p class="eyebrow">Settings</p>
+              <h3>Update your account</h3>
+            </div>
+            <button class="modal-close" type="button" data-close-modal="settings-modal">Close</button>
+          </div>
+          <form id="settings-form" class="form-panel">
+            <label>
+              <span>Name</span>
+              <input id="settings-name" name="name" required>
+            </label>
+            <label>
+              <span>Phone number</span>
+              <input id="settings-phone" name="phone" required>
+            </label>
+            <label>
+              <span>Email</span>
+              <input id="settings-email" name="email" type="email" required>
+            </label>
+            <label>
+              <span>User name</span>
+              <input id="settings-username" name="username" required>
+            </label>
+            <label id="settings-linked-account-shell" class="hidden">
+              <span>Worker payout linked account ID</span>
+              <input id="settings-linked-account" name="razorpayLinkedAccountId" placeholder="Optional for workers">
+            </label>
+            <section id="settings-face-section" class="camera-card hidden">
+              <div class="camera-head">
+                <div>
+                  <span>Update worker face photo</span>
+                  <p>Capture a fresh face photo if you want to update your worker profile image.</p>
+                </div>
+                <button id="settings-start-camera" class="secondary-link mini-action" type="button">Start Camera</button>
+              </div>
+              <div class="camera-stage">
+                <video id="settings-camera-video" autoplay playsinline muted></video>
+                <img id="settings-camera-preview" alt="Worker settings face preview" class="hidden">
+              </div>
+              <canvas id="settings-camera-canvas" class="hidden"></canvas>
+              <div class="camera-actions">
+                <button id="settings-capture-photo" class="primary-btn" type="button">Capture Photo</button>
+                <button id="settings-retake-photo" class="secondary-link hidden" type="button">Retake</button>
+              </div>
+            </section>
+            <button class="primary-btn block" type="submit">Save Settings</button>
+          </form>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+  <script src="/app.js"></script>
+</body>
+</html>

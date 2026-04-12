@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GO FARM WORK Admin</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700;800&family=Space+Grotesk:wght@500;700&family=Fraunces:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body class="admin-body">
+  <div class="admin-shell">
+    <section class="admin-hero">
+      <div>
+        <p class="eyebrow">Control Center</p>
+        <h1>Admin Panel</h1>
+        <p class="admin-copy">See real users, real jobs, and real payment status from the database in one simple screen.</p>
+      </div>
+      <a class="secondary-btn page-btn" href="/">Open Main App</a>
+    </section>
+
+    <section id="admin-login-card" class="admin-card admin-login-card">
+      <div class="panel-heading">
+        <div>
+          <p class="eyebrow">Admin Login</p>
+          <h2>Sign in to manage the platform</h2>
+        </div>
+      </div>
+      <form id="admin-login-form" class="form-panel admin-form">
+        <label>
+          <span>Email</span>
+          <input id="admin-email" type="email" placeholder="admin@gofarmwork.local" required>
+        </label>
+        <label>
+          <span>Password</span>
+          <input id="admin-password" type="password" placeholder="Enter admin password" required>
+        </label>
+        <button class="primary-btn" type="submit">Log In</button>
+        <p id="admin-login-message" class="form-message"></p>
+      </form>
+    </section>
+
+    <section id="admin-dashboard" class="admin-dashboard hidden">
+      <div class="admin-toolbar">
+        <div>
+          <p class="eyebrow">Live Overview</p>
+          <h2>Platform activity</h2>
+        </div>
+        <div class="admin-toolbar-actions">
+          <span id="admin-session-email" class="admin-session-email"></span>
+          <button id="admin-refresh-btn" class="secondary-btn" type="button">Refresh</button>
+          <button id="admin-logout-btn" class="ghost-btn" type="button">Log Out</button>
+        </div>
+      </div>
+
+      <div id="admin-summary" class="admin-summary-grid"></div>
+
+      <div class="admin-grid">
+        <section class="admin-card">
+          <div class="panel-heading">
+            <div>
+              <p class="eyebrow">Approvals</p>
+              <h3 id="admin-users-heading">Pending user requests</h3>
+              <p id="admin-users-subcopy" class="section-copy">Review pending users here. Approved and rejected users are shown in their own sections below.</p>
+            </div>
+          </div>
+          <div class="admin-filter-row">
+            <input id="user-search-input" type="search" placeholder="Search by name, email, phone">
+            <button id="user-filter-btn" class="secondary-btn" type="button">Apply</button>
+          </div>
+          <div id="admin-users-list" class="admin-list"></div>
+        </section>
+
+        <section class="admin-card">
+          <div class="panel-heading">
+            <div>
+              <p class="eyebrow">Jobs</p>
+              <h3>Latest jobs and payment status</h3>
+            </div>
+          </div>
+          <div id="admin-jobs-list" class="admin-list"></div>
+        </section>
+      </div>
+
+      <section class="admin-card">
+        <div class="panel-heading">
+          <div>
+            <p class="eyebrow">Timeline</p>
+              <h3>Latest admin activity feed</h3>
+          </div>
+        </div>
+        <div id="admin-activity-list" class="admin-activity-list"></div>
+      </section>
+
+      <div class="admin-grid">
+        <section class="admin-card">
+          <div class="panel-heading">
+            <div>
+              <p class="eyebrow">Approved</p>
+              <h3>Approved users and landlord payments</h3>
+              <p class="section-copy">Approved landlords show job payment status here. Unpaid approved landlords can get a notice PDF.</p>
+            </div>
+          </div>
+          <div id="admin-approved-users-list" class="admin-list"></div>
+        </section>
+
+        <section class="admin-card">
+          <div class="panel-heading">
+            <div>
+              <p class="eyebrow">Rejected</p>
+              <h3>Rejected users</h3>
+              <p class="section-copy">Rejected accounts are kept here so they do not appear in the pending review area.</p>
+            </div>
+          </div>
+          <div id="admin-rejected-users-list" class="admin-list"></div>
+        </section>
+      </div>
+    </section>
+  </div>
+
+  <script src="/admin.js" defer></script>
+</body>
+</html>

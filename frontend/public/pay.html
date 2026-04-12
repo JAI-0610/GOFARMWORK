@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pay Job | GO FARM WORK</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700;800&family=Space+Grotesk:wght@500;700&family=Fraunces:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body class="admin-body">
+  <div class="admin-shell">
+    <section class="admin-hero">
+      <div>
+        <p class="eyebrow">Payment Page</p>
+        <h1>Pay Landlord Notice</h1>
+        <p class="admin-copy">Review the job amount and complete payment for this notice-linked job.</p>
+      </div>
+      <a class="secondary-btn page-btn" href="/">Open Main App</a>
+    </section>
+
+    <section class="admin-card notice-layout">
+      <div class="panel-heading">
+        <div>
+          <p class="eyebrow">Job Funding</p>
+          <h2 id="pay-job-title">Loading job...</h2>
+          <p id="pay-job-copy" class="section-copy">Open this page from the notice email or admin notice page.</p>
+        </div>
+      </div>
+
+      <div id="pay-job-summary" class="mini-grid"></div>
+
+      <div class="admin-actions">
+        <button id="pay-now-btn" class="primary-btn" type="button">Pay Now</button>
+        <a class="secondary-btn page-btn" href="/notice.html">Back To Notice</a>
+      </div>
+      <p id="pay-status" class="form-message"></p>
+    </section>
+  </div>
+
+  <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+  <script src="/pay.js" defer></script>
+</body>
+</html>

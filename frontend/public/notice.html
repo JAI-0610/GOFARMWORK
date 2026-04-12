@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Send Notice | GO FARM WORK</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700;800&family=Space+Grotesk:wght@500;700&family=Fraunces:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body class="admin-body">
+  <div class="admin-shell">
+    <section class="admin-hero">
+      <div>
+        <p class="eyebrow">Notice Center</p>
+        <h1>Payment Notice</h1>
+        <p class="admin-copy">Review the sender, recipient, subject, notice content, and unpaid landlord jobs before sending the notice.</p>
+      </div>
+      <a class="secondary-btn page-btn" href="/admin.html">Back To Admin</a>
+    </section>
+
+    <section class="admin-card notice-layout">
+      <div class="panel-heading">
+        <div>
+          <p class="eyebrow">Notice Details</p>
+          <h2 id="notice-landlord-name">Loading landlord details...</h2>
+          <p id="notice-subcopy" class="section-copy">The platform notice email will be prepared here.</p>
+        </div>
+      </div>
+
+      <div class="notice-grid">
+        <label class="notice-field">
+          <span>From Email</span>
+          <input id="notice-from-email" type="text" readonly>
+        </label>
+        <label class="notice-field">
+          <span>To Email</span>
+          <input id="notice-to-email" type="text" readonly>
+        </label>
+        <label class="notice-field notice-field-full">
+          <span>Subject</span>
+          <input id="notice-subject" type="text" readonly>
+        </label>
+      </div>
+
+      <div class="notice-two-column">
+        <div class="admin-payment-block">
+          <div class="panel-heading">
+            <div>
+              <p class="eyebrow">Jobs</p>
+              <h3>Unpaid jobs in this notice</h3>
+            </div>
+          </div>
+          <div id="notice-jobs-list" class="admin-list"></div>
+        </div>
+
+        <div class="admin-payment-block">
+          <div class="panel-heading">
+            <div>
+              <p class="eyebrow">Message</p>
+              <h3>Notice content</h3>
+            </div>
+          </div>
+          <textarea id="notice-message" class="notice-message" readonly></textarea>
+          <div class="admin-actions">
+            <button id="notice-send-btn" class="primary-btn" type="button">Send Notice</button>
+            <button id="notice-print-btn" class="secondary-btn" type="button">Open PDF View</button>
+          </div>
+          <p id="notice-status" class="form-message"></p>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script src="/notice.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Landlords | GO FARM WORK</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700;800&family=Space+Grotesk:wght@500;700&family=Fraunces:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <main class="content-page">
+      <header class="page-hero">
+        <div class="page-nav">
+          <a class="brand-lockup brand-link" href="/">
+            <span class="brand-mark">GF</span>
+            <div>
+              <p class="eyebrow">Farm Jobs Marketplace</p>
+              <h1>GO FARM WORK</h1>
+            </div>
+          </a>
+          <nav class="top-nav top-nav-page">
+            <a href="/about.html">About</a>
+            <a href="/services.html">Services</a>
+            <a id="directory-page-link" class="is-active" href="/workers.html">Landlords</a>
+            <a href="/">Home</a>
+          </nav>
+        </div>
+
+        <div class="page-hero-grid">
+          <div class="page-hero-copy">
+            <p id="directory-eyebrow" class="eyebrow">Landlords With Jobs</p>
+            <h2 id="directory-heading">See landlords, their active jobs, worker needs, and payment details in one page.</h2>
+            <p id="directory-copy">Workers can use this page to browse real landlords with live jobs and understand what kind of work, pay, and worker counts are required.</p>
+          </div>
+          <div class="page-hero-panel">
+            <article>
+              <strong id="directory-point-one-title">Landlord details</strong>
+              <span id="directory-point-one-copy">See who posted the job and where the work is available.</span>
+            </article>
+            <article>
+              <strong id="directory-point-two-title">Worker requirement</strong>
+              <span id="directory-point-two-copy">Check total workers needed, including male and female counts.</span>
+            </article>
+            <article>
+              <strong id="directory-point-three-title">Job clarity</strong>
+              <span id="directory-point-three-copy">Understand wages, work type, and experience before you apply.</span>
+            </article>
+          </div>
+        </div>
+      </header>
+
+      <section id="landlord-directory-section" class="page-section">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Directory</p>
+            <h3 id="directory-section-heading">Landlords available with jobs</h3>
+            <p id="directory-section-copy" class="section-copy">This list uses real jobs from the platform and groups them by landlord.</p>
+          </div>
+        </div>
+        <div id="landlord-directory-list" class="jobs-list"></div>
+      </section>
+
+      <section id="worker-profile-section" class="page-section hidden">
+        <article class="worker-profile-card">
+          <div class="worker-profile-top">
+            <div class="worker-profile-avatar-shell">
+              <img id="worker-profile-avatar" alt="Worker profile" class="worker-profile-avatar hidden">
+              <div id="worker-profile-avatar-fallback" class="worker-profile-avatar-fallback">WK</div>
+            </div>
+            <div class="worker-profile-copy">
+              <p class="eyebrow">Selected Worker</p>
+              <h3 id="worker-profile-name">No worker selected</h3>
+              <p id="worker-profile-subtitle">Open a worker profile from the landlord dashboard to see complete details here.</p>
+              <div class="worker-profile-badges">
+                <span id="worker-profile-role">Worker</span>
+                <span id="worker-profile-status">Waiting for selection</span>
+              </div>
+            </div>
+          </div>
+
+          <div id="worker-profile-grid" class="worker-profile-grid">
+            <article class="page-card">
+              <p class="eyebrow">Name</p>
+              <h4 id="worker-profile-name-card">-</h4>
+            </article>
+            <article class="page-card">
+              <p class="eyebrow">Username</p>
+              <h4 id="worker-profile-username">-</h4>
+            </article>
+            <article class="page-card">
+              <p class="eyebrow">Phone</p>
+              <h4 id="worker-profile-phone">-</h4>
+            </article>
+            <article class="page-card">
+              <p class="eyebrow">Email</p>
+              <h4 id="worker-profile-email">-</h4>
+            </article>
+          </div>
+
+          <div class="page-callout">
+            <div>
+              <p class="eyebrow">Next Step</p>
+              <h3>Go back and accept the worker from the landlord dashboard</h3>
+              <p>This page is for reviewing details. Worker selection still happens on the landlord job card.</p>
+            </div>
+            <a class="primary-btn page-btn" href="/">Back To Dashboard</a>
+          </div>
+        </article>
+      </section>
+    </main>
+  </div>
+
+  <script src="/worker-profile.js"></script>
+</body>
+</html>
